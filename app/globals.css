@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f4efe6;
+  --bg-alt: #e9e1d4;
+  --card: #faf7f2;
+  --line: #d9d0c3;
+  --ink: #1b2433;
+  --muted: #6e675e;
+  --accent: #6e2f2b;
+  --accent-hover: #4e201d;
+  --saffron: #8d7044;
+  --night: #1b2433;
+  --paper: #f4efe6;
+  --teal: #3e5146;
+}
+
+.dark {
+  --bg: #10141c;
+  --bg-alt: #181d28;
+  --card: #1c2230;
+  --line: #323948;
+  --ink: #f3eee6;
+  --muted: #b7aea3;
+  --accent: #d7b07a;
+  --accent-hover: #e6cda4;
+  --saffron: #d7b07a;
+  --night: #0c1018;
+  --paper: #f3eee6;
+  --teal: #8aa394;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-saffron: var(--saffron);
+  --color-night: var(--night);
+  --color-paper: var(--paper);
+  --color-teal: var(--teal);
+  --font-sans: var(--font-dm);
+  --font-serif: var(--font-fraunces);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 8rem;
+}
+
+html[data-edition="nilaya"] .rounded-full,
+html[data-edition="nilaya"] .rounded-3xl,
+html[data-edition="nilaya"] .rounded-2xl,
+html[data-edition="nilaya"] .rounded-xl,
+html[data-edition="nilaya"] .rounded-lg,
+html[data-edition="nilaya"] .rounded-md,
+html[data-edition="nilaya"] .rounded-t-full,
+html[data-edition="nilaya"] .rounded-b-3xl {
+  border-radius: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-dm), Outfit, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: var(--font-fraunces), "Cormorant Garamond", serif;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track,
+.animate-marquee {
+  animation: marquee 70s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .animate-marquee {
+    animation: none;
+  }
+}
