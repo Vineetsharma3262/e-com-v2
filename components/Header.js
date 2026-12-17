@@ -45,7 +45,8 @@ function DesktopNavFallback({ t }) {
 }
 
 export function Header() {
-  const { t, lang, setLang, toggleTheme, count, setCartOpen, setSearchOpen, menuOpen, setMenuOpen } = useShop();
+  const { t, lang, setLang, toggleTheme, count, setCartOpen, setSearchOpen, menuOpen, setMenuOpen, user } = useShop();
+  const accountHref = user ? "/account" : "/login?next=/account";
   const [langOpen, setLangOpen] = useState(false);
 
   function closeMenu() {
@@ -112,7 +113,7 @@ export function Header() {
           >
             <Search className="h-5 w-5" />
           </button>
-          <Link href="/account" aria-label={t("profile")} className="p-2 hover:text-accent">
+          <Link href={accountHref} aria-label={user ? user.name : t("loginAction")} className="p-2 hover:text-accent">
             <UserRound className="h-5 w-5" />
           </Link>
           <button
@@ -159,8 +160,8 @@ export function Header() {
               {t(link.key)}
             </Link>
           ))}
-          <Link href="/account" onClick={closeMenu} className="block border-b border-line px-4 py-3.5 text-sm uppercase tracking-[0.16em]">
-            {t("profile")}
+          <Link href={accountHref} onClick={closeMenu} className="block border-b border-line px-4 py-3.5 text-sm uppercase tracking-[0.16em]">
+            {user ? t("profile") : t("loginAction")}
           </Link>
           <div className="flex gap-4 px-4 py-3 text-sm uppercase tracking-[0.16em]">
             <button type="button" onClick={() => setLang("en")} className={lang === "en" ? "text-accent" : "text-muted"}>

@@ -46,7 +46,7 @@ export function HomePage() {
             </dl>
           </div>
           <div className="relative min-h-[28rem] border-l border-line">
-            <img src="/images/hero-women.jpg" alt="Woman in a fitted ivory dress and sun hat" className="absolute inset-0 h-full w-full object-cover" />
+            <img src="/images/angles/women-suit2-08-1.jpg" alt="Woman in a beige suit" className="absolute inset-0 h-full w-full object-cover object-top" />
           </div>
         </div>
       </section>
@@ -76,7 +76,7 @@ export function HomePage() {
             return (
               <Link key={collection.slug} href={`/collections/${collection.slug}`} className="group grid border-t border-line last:border-b md:grid-cols-2">
                 <div className={`relative min-h-80 ${flip ? "md:order-2" : ""}`}>
-                  <img src={collection.image} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]" />
+                  <img src={collection.image} alt="" className="absolute inset-0 h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.02]" />
                 </div>
                 <div className="flex flex-col justify-end px-2 py-10 md:px-12">
                   <p className="text-[11px] uppercase tracking-[0.22em] text-muted">
@@ -96,7 +96,7 @@ export function HomePage() {
           <div className="px-4 py-16 lg:px-16">
             <p className="text-[11px] uppercase tracking-[0.28em] text-saffron">{t("spotlightKicker")}</p>
             <h2 className="mt-4 font-serif text-5xl leading-none sm:text-6xl">{spotlight.name}</h2>
-            <p className="mt-6 max-w-md leading-relaxed text-muted">{t("spotlightBody")}</p>
+            <p className="mt-6 max-w-md leading-relaxed text-muted">{spotlight.description}</p>
             <p className="mt-6 font-serif text-3xl">
               {formatINR(spotlight.price)} <span className="ml-2 font-sans text-sm text-muted">{t("inclTax")}</span>
             </p>

@@ -34,7 +34,7 @@ export function CollectionView({ collection, products, count, from }) {
               {count} {t("stylesFrom")} {formatINR(from)}
             </p>
           </div>
-          <img src={collection.image} alt="" className="aspect-[16/10] w-full object-cover" />
+          <img src={collection.image} alt="" className="aspect-[16/10] w-full object-cover object-top" />
         </div>
       </section>
       <div className="mx-auto max-w-7xl px-4 py-10 lg:px-8">
